@@ -1,4 +1,4 @@
-package main.kotlin.com.levi.keepclose.server.config
+package com.levi.keepclose.server.config
 
 import io.ktor.serialization.kotlinx.json.*
 import io.ktor.server.application.*
@@ -8,8 +8,8 @@ import kotlinx.serialization.json.Json
 fun Application.configureSerialization() {
     install(ContentNegotiation) {
         json(Json {
-            ignoreUnknownKeys = true   // não quebra se vier campo extra
-            encodeDefaults = true      // envia campos com valor padrão
+            ignoreUnknownKeys = false
+            encodeDefaults = true      
             prettyPrint = true
         })
     }

@@ -1,13 +1,14 @@
-package main.kotlin.com.levi.keepclose.server.config
+package com.levi.keepclose.server.config
 
 import com.zaxxer.hikari.HikariConfig
 import com.zaxxer.hikari.HikariDataSource
 import io.ktor.server.application.*
 import org.flywaydb.core.Flyway
-import org.jetbrains.exposed.sql.Database
+import javax.sql.DataSource
 
-fun Application.configureDatabase() {
-    val config = enviroment.config
+fun Application.configureDatabase(): DataSource {
+    val config = environment.config
+
     val dataSource = HikariDataSource(HikariConfig().apply {
         jdbcUrl = config.property("database.url").getString()
         username = config.property("database.user").getString()
@@ -16,8 +17,11 @@ fun Application.configureDatabase() {
         maximumPoolSize = 5
     })
 
-    Flyway.configure().dataSOurce(dataSource).load().migrate()
+    Flyway.configure()
+        .dataSource(dataSource)
+        .locations("classpath:db/migration")
+        .load()
+        .migrate()
 
-    Database.connect(dataSource)
-
+    return dataSource
 }

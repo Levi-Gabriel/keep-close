@@ -1,0 +1,24 @@
+<configuration>
+
+    <appender name="STDOUT" class="ch.qos.logback.core.ConsoleAppender">
+        <encoder>
+            <pattern>%d{HH:mm:ss.SSS} %-5level [%thread] %logger{30} - %msg%n</pattern>
+        </encoder>
+    </appender>
+
+    <!-- Nível padrão para tudo -->
+    <root level="INFO">
+        <appender-ref ref="STDOUT"/>
+    </root>
+
+    <!-- Mostra as migrations sendo aplicadas -->
+    <logger name="org.flywaydb" level="INFO"/>
+
+    <!-- Reduz o ruído de bibliotecas -->
+    <logger name="io.netty" level="WARN"/>
+    <logger name="com.zaxxer.hikari" level="WARN"/>
+
+    <!-- Para ver o SQL que o Exposed executa, troque INFO por DEBUG -->
+    <logger name="Exposed" level="INFO"/>
+
+</configuration>

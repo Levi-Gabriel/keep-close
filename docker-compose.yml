@@ -1,6 +1,6 @@
 services:
   db:
-    image: postgres:17
+    image: postgres:18-trixie
     container_name: keepclose_db
     environment:
       POSTGRES_USER: ${POSTGRES_USER}
@@ -9,7 +9,7 @@ services:
     ports:
       - "${POSTGRES_PORT:-5432}:5432"
     volumes:
-      - pgdata:/var/lib/postgresql/data
+      - pgdata:/var/lib/postgresql
 
 volumes:
   pgdata:

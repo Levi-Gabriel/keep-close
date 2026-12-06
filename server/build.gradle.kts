@@ -25,9 +25,6 @@ dependencies {
     implementation(libs.ktor.serialization.kotlinxJson)
 
     // Banco
-    implementation(libs.exposed.core)
-    implementation(libs.exposed.jdbc)
-    implementation(libs.exposed.javaTime)
     implementation(libs.hikari)
     implementation(libs.flyway.core)
     implementation(libs.flyway.postgresql)
